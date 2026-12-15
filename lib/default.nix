@@ -41,8 +41,11 @@
 
       # GCC 14, not the default (15): scarthgap's newest tested host
       # (Fedora 41) ships GCC 14, and its native recipes only carry
-      # host-compiler fixes up to that release.
-      cc = pkgs.gcc14;
+      # host-compiler fixes up to that release. Multilib, because recipes
+      # targeting a 32-bit machine can build their host tools with -m32 (e.g.
+      # luajit's minilua/buildvm), which needs the i686 glibc headers, crt
+      # files and dynamic linker.
+      cc = pkgs.wrapCCMulti pkgs.gcc14;
 
       ccSalt = cc.suffixSalt;
 
